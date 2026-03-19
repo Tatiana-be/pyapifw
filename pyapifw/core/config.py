@@ -46,13 +46,14 @@ class DatabaseConfig(BaseSettings):
         extra="ignore"
     )
 
-    enabled: bool = Field(default=True, description="Enable database")
+    enabled: bool = Field(default=False, description="Enable database")
     url: Optional[str] = Field(default=None, description="Database URL")
     pool_size: int = Field(default=10, ge=1, le=100, description="Pool size")
     echo: bool = Field(default=False, description="Echo SQL queries")
 
     @model_validator(mode="after")
     def validate_url(self):
+        # Only require URL if database is explicitly enabled
         if self.enabled and not self.url:
             raise ValueError("Database URL is required when database is enabled")
         return self
@@ -66,7 +67,7 @@ class SecurityConfig(BaseSettings):
         extra="ignore"
     )
 
-    jwt_secret: str = Field(default="dev-secret", description="JWT secret")
+    jwt_secret: str = Field(default="dev-secret-key-min-32-characters", description="JWT secret")
     jwt_algorithm: str = Field(default="HS256", description="JWT algorithm")
     jwt_expire: int = Field(default=3600, ge=60, description="JWT expiry (seconds)")
     cors_origins: List[str] = Field(default=["*"], description="CORS origins")
@@ -117,5 +118,4 @@ class AppConfig(BaseSettings):
     @classmethod
     def load(cls, config_path: Optional[str] = None) -> "AppConfig":
         """Load configuration from file and environment"""
-        # Environment variables take precedence
         return cls()
