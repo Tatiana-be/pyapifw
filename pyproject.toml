@@ -1,0 +1,68 @@
+# pyproject.toml
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyapifw"
+version = "0.1.0"
+description = "Modern Python API Framework"
+authors = [
+    {name = "PyApiFw Team", email = "team@pyapifw.com"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.9"
+
+# Основные зависимости
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "starlette>=0.32",
+    "uvicorn>=0.23",
+    "httpx>=0.25",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "rich>=13.0",
+    "typer>=0.9",
+]
+
+# Dev зависимости (исправлено!)
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+    "mypy>=1.5",
+]
+test = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.1",
+]
+
+[project.scripts]
+pyapifw = "pyapifw.cli.main:app"
+
+# Настройка setuptools
+[tool.setuptools.packages.find]
+include = ["pyapifw*"]
+
+# Ruff конфигурация
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+# Mypy конфигурация
+[tool.mypy]
+python_version = "3.9"
+strict = true
+ignore_missing_imports = true
+
+# Pytest конфигурация
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
